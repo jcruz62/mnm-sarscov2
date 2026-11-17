@@ -26,7 +26,7 @@ Original Investigation · Genomics
 
 **Exposures** Placement of substitutions on the same branch.
 
-**Main Outcomes and Measures** The distance in base pairs from each substitution to the nearest other substitution on the same branch. These were compared with a permutation null that reassigns substitutions to branches while keeping each branch's mutation count fixed (200 permutations), with an optional stricter version that also keeps substitution type fixed. We report observed-to-expected counts within 1, 2, 5, 10, 20 and 50 bp, permutation *P* values, and a 2-sample Kolmogorov-Smirnov (KS) test.
+**Main Outcomes and Measures** The distance in base pairs from each substitution to the nearest other substitution on the same branch. These were compared with a permutation null that reassigns substitutions to branches while keeping each branch's mutation count fixed (200 permutations), with an optional stricter version that also keeps substitution type fixed. Outcomes were reported as observed-to-expected counts within 1, 2, 5, 10, 20 and 50 bp, permutation *P* values, and a 2-sample Kolmogorov-Smirnov (KS) test.
 
 **Results** In the original analysis, observed nearest-neighbor distances differed significantly from the permutation null (KS *P* < .05), and the difference was concentrated at short distances. In validation on 12 140 simulated branches with 3% carrying a planted MNM, the pipeline found 1176 substitutions with a same-branch neighbor within 10 bp, compared with 59.4 expected (19.8-fold; permutation *P* = .005). Results under the stricter, substitution-type-stratified null were nearly identical (19.6-fold). In simulations without MNMs, observed-to-expected ratios were 0.74 to 1.16, and all permutation *P* values were above .38.
 
@@ -38,7 +38,7 @@ Original Investigation · Genomics
 
 Mutation is one of the most basic processes in biology, and the single-nucleotide substitution is the most studied form. Standard models treat each substitution as an independent event. MNMs break that rule. They are 2 or more substitutions a few bases apart that arise together, for example through error-prone polymerases or DNA damage. Work in eukaryotes estimates that MNMs make up about 3% of substitutions, and that substitution pairs on the same lineage are enriched at distances up to about 20 bp.
 
-SARS-CoV-2 is a useful system for studying MNMs. It has a high mutation rate and an error-prone replication process, and it has the largest phylogeny ever built: millions of genomes, with every substitution placed on a specific branch. What makes this setting powerful is that it lets us ask directly whether substitutions on the same branch, which arose in the same stretch of evolutionary time, are closer together than they would be by chance.
+SARS-CoV-2 is a useful system for studying MNMs. It has a high mutation rate and an error-prone replication process, and it has the largest phylogeny ever built: millions of genomes, with every substitution placed on a specific branch. What makes this setting powerful is that it allows a direct test of whether substitutions on the same branch, which arose in the same stretch of evolutionary time, are closer together than they would be by chance.
 
 This study had 2 goals. First, test for clustering of same-branch substitutions. Second, after the original code was lost, rebuild the analysis as a reproducible pipeline that reports *how much* clustering there is, not only whether it is statistically significant.
 
@@ -48,16 +48,16 @@ This study had 2 goals. First, test for clustering of same-branch substitutions.
 The public SARS-CoV-2 mutation-annotated tree from the UShER project labels each branch with the substitutions inferred to have occurred on it. Branch mutations were extracted with BTE. Analyses were limited to branches with at least 2 substitutions.
 
 ### Distance Statistic
-For each substitution, we calculated the distance in base pairs to the nearest other substitution on the same branch. SARS-CoV-2 has a linear genome of about 29.9 kb, so distances are measured along it without wrapping around. The original analysis treated the genome as circular, which is corrected here.
+For each substitution, the distance was calculated in base pairs to the nearest other substitution on the same branch. SARS-CoV-2 has a linear genome of about 29.9 kb, so distances are measured along it without wrapping around. The original analysis treated the genome as circular, which is corrected here.
 
 ### Permutation Null
-To get the distances expected by chance, we randomly reassigned substitutions to branches while keeping the number of substitutions on each branch fixed. This keeps branch lengths and mutation burden the same and only breaks the link between a substitution and its branch-mates. A stricter version shuffled only within substitution type (eg, C>T, G>T), so that clustering driven by the mutation spectrum, such as APOBEC-associated C>T changes, is not mistaken for MNMs. Each analysis used 200 permutations.
+To get the distances expected by chance, substitutions were randomly reassigned to branches while keeping the number of substitutions on each branch fixed. This keeps branch lengths and mutation burden the same and only breaks the link between a substitution and its branch-mates. A stricter version shuffled only within substitution type (eg, C>T, G>T), so that clustering driven by the mutation spectrum, such as APOBEC-associated C>T changes, is not mistaken for MNMs. Each analysis used 200 permutations.
 
 ### Effect Sizes and Tests
-For thresholds of 1, 2, 5, 10, 20 and 50 bp, we compared the observed number of substitutions with a same-branch neighbor within that distance to the mean expected under the null. One-sided permutation *P* values were (1 + number of permutations ≥ observed) / (1 + 200). We also report a 2-sample KS test for comparison with the original analysis.
+For thresholds of 1, 2, 5, 10, 20 and 50 bp, the observed number of substitutions with a same-branch neighbor within that distance was compared with the mean expected under the null. One-sided permutation *P* values were (1 + number of permutations ≥ observed) / (1 + 200). A 2-sample KS test is also reported for comparison with the original analysis.
 
 ### Validation
-We simulated phylogenies of 20 000 branches with Poisson-distributed independent substitutions (mean, 2 per branch) at random positions. In the signal scenario, 3% of branches also received one MNM: a pair of substitutions 1 to 10 bp apart. In the null scenario, no MNMs were added.
+Phylogenies of 20 000 branches were simulated with Poisson-distributed independent substitutions (mean, 2 per branch) at random positions. In the signal scenario, 3% of branches also received one MNM: a pair of substitutions 1 to 10 bp apart. In the null scenario, no MNMs were added.
 
 Analyses used Python 3 (NumPy, pandas, SciPy, matplotlib) with unit tests in pytest. Code is in `src/mnm/analysis.py` and `scripts/`.
 
