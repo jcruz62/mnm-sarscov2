@@ -1,0 +1,21 @@
+Branches: 11,947
+Mutations: 34,816
+KS test (observed vs one null draw): D = 0.0078, p = 2.45e-01
+
+Excess close pairs (plain null):
+ threshold_bp  observed  expected  obs_to_exp_ratio  excess_pairs  permutation_p
+            1         8       8.3              0.97          -0.3       0.592040
+            2        16      13.8              1.16           2.2       0.388060
+            5        24      30.4              0.79          -6.4       0.791045
+           10        42      56.8              0.74         -14.8       0.940299
+           20       112     111.7              1.00           0.3       0.492537
+           50       248     273.6              0.91         -25.6       0.860697
+
+Excess close pairs (substitution-type-stratified null):
+ threshold_bp  observed  expected  obs_to_exp_ratio  excess_pairs  permutation_p
+            1         8       8.0              1.00           0.0       0.572139
+            2        16      13.2              1.21           2.8       0.333333
+            5        24      29.4              0.82          -5.4       0.820896
+           10        42      56.5              0.74         -14.5       0.950249
+           20       112     111.0              1.01           1.0       0.497512
+           50       248     272.7              0.91         -24.7       0.885572

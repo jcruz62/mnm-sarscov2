@@ -1,0 +1,7 @@
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+pytest>=8.0
+# Only for scripts/extract_branch_mutations.py (install with conda):
+#   conda install -c bioconda -c conda-forge bte
