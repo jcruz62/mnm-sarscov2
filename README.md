@@ -1,5 +1,7 @@
 # Multi-Nucleotide Mutations on the SARS-CoV-2 Phylogeny
 
+**Full write-up:** [REPORT.md](REPORT.md) (JAMA-style: key points, structured abstract, methods, results, discussion)
+
 **Jade Cruz** · Rebuild of my undergraduate research in the Russ Corbett-Detig Lab, UC Santa Cruz (Aug 2024 – Mar 2025)
 
 The original code from 2024–25 is lost. This repository rebuilds the analysis from scratch, adds effect sizes and a stricter null model, and makes it reproducible on the public tree.
