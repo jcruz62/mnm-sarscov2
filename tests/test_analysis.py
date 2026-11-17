@@ -40,3 +40,21 @@ def test_parse_mutation_strings():
     parsed = analysis.parse_mutation_strings(branch_table=table)
     assert parsed["position"].tolist() == [241, 23403]
     assert parsed["substitution"].tolist() == ["C>T", "A>G"]
+
+
+def test_parsimony_puts_shared_mutation_on_internal_branch():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import place_mutations_parsimony as placement
+
+    # Tips A and B share a T at this site; C keeps the reference C.
+    children, tip_name_of_node, root_id = placement.parse_newick(newick_text="((A,B),C);")
+    mutations = placement.place_site(
+        children=children, tip_name_of_node=tip_name_of_node,
+        nodes_in_postorder=placement.postorder(children=children, root_id=root_id),
+        root_id=root_id, reference_base="C",
+        base_of_sample={"A": "T", "B": "T", "C": "C"})
+    # One mutation, C>T, on the branch above the (A,B) clade (not on A and B separately).
+    assert len(mutations) == 1
+    child_node, parent_base, child_base = mutations[0]
+    assert (parent_base, child_base) == ("C", "T")
+    assert child_node not in tip_name_of_node

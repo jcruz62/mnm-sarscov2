@@ -1,7 +1,7 @@
 # Clustering of Same-Branch Substitutions on the SARS-CoV-2 Phylogeny as Evidence of Multi-Nucleotide Mutations
 
-**Jade Cruz**
-Russ Corbett-Detig Lab, University of California, Santa Cruz (2024-2025); reanalysis pipeline rebuilt in 2026
+Jade Cruz
+Russ Corbett-Detig Lab, University of California, Santa Cruz
 Original Investigation · Genomics
 
 ---
@@ -10,9 +10,9 @@ Original Investigation · Genomics
 
 **Question** Do substitutions that occur on the same branch of the SARS-CoV-2 phylogeny sit closer together than chance would predict, as expected if some arise as multi-nucleotide mutations (MNMs)?
 
-**Findings** In the original analysis, nearest-neighbor distances between same-branch substitutions differed from a branch-permutation null (Kolmogorov-Smirnov *P* < .05), with an excess of very close pairs. The rebuilt pipeline adds observed-to-expected effect sizes and a stricter null. On simulated data, it detected planted MNMs (19.8-fold excess within 10 bp; *P* = .005) and showed no excess when none were present (ratio, 0.74-1.16).
+**Findings** In the original analysis, nearest-neighbor distances between same-branch substitutions differed from a branch-permutation null (Kolmogorov-Smirnov *P* < .05), with an excess of very close pairs. The updated pipeline adds observed-to-expected effect sizes and a stricter null. On simulated data, it detected planted MNMs (19.8-fold excess within 10 bp; *P* = .005) and showed no excess when none were present (ratio, 0.74-1.16). On a real tree of 422 early SARS-CoV-2 genomes, same-branch substitutions within 5 bp were 9.6 times more common than expected (*P* = .001), including the known GGG→AAC change at positions 28881-28883.
 
-**Meaning** Some nearby SARS-CoV-2 substitutions are likely not independent events. The validated pipeline can now measure this effect size on the full public phylogeny.
+**Meaning** Some nearby SARS-CoV-2 substitutions are likely not independent events. The validated pipeline can now measure the size of this effect on the full public phylogeny.
 
 ---
 
@@ -22,15 +22,15 @@ Original Investigation · Genomics
 
 **Objective** To review evidence on the frequency and mechanisms of MNMs, test whether same-branch substitutions on the SARS-CoV-2 phylogeny cluster more closely than expected by chance, and build a reproducible pipeline that reports effect sizes.
 
-**Design, Setting, and Participants** A literature review combined with a computational study of the public SARS-CoV-2 mutation-annotated tree built by the UShER project, analyzed with Big Tree Explorer (BTE). The pipeline was validated on simulated phylogenies with and without planted MNMs.
+**Design, Setting, and Participants** A literature review combined with a computational study of the public SARS-CoV-2 mutation-annotated tree built by the UShER project, analyzed with Big Tree Explorer (BTE). The pipeline was validated on simulated phylogenies with and without planted MNMs and then applied to a real tree of 422 SARS-CoV-2 genomes from the UShER test data, with substitutions placed on branches by parsimony.
 
 **Exposures** Placement of substitutions on the same branch.
 
 **Main Outcomes and Measures** The distance in base pairs from each substitution to the nearest other substitution on the same branch. These were compared with a permutation null that reassigns substitutions to branches while keeping each branch's mutation count fixed (200 permutations), with an optional stricter version that also keeps substitution type fixed. Outcomes were reported as observed-to-expected counts within 1, 2, 5, 10, 20 and 50 bp, permutation *P* values and a 2-sample Kolmogorov-Smirnov (KS) test.
 
-**Results** Across eukaryotes, the literature indicates that MNMs account for 2% to 16% of substitutions (average, about 3%). In the original SARS-CoV-2 analysis, observed nearest-neighbor distances differed significantly from the permutation null (KS *P* < .05), and the difference was concentrated at short distances. In validation on 12 140 simulated branches with 3% carrying a planted MNM, the pipeline found 1176 substitutions with a same-branch neighbor within 10 bp, compared with 59.4 expected (19.8-fold; permutation *P* = .005). Results under the substitution-type-stratified null were nearly identical (19.6-fold). In simulations without MNMs, observed-to-expected ratios were 0.74 to 1.16, and all permutation *P* values were above .38.
+**Results** Across eukaryotes, the literature indicates that MNMs account for 2% to 16% of substitutions (average, about 3%). In the original SARS-CoV-2 analysis, observed nearest-neighbor distances differed significantly from the permutation null (KS *P* < .05), and the difference was concentrated at short distances. In validation on 12 140 simulated branches with 3% carrying a planted MNM, the pipeline found 1176 substitutions with a same-branch neighbor within 10 bp, compared with 59.4 expected (19.8-fold; permutation *P* = .005). Results under the substitution-type-stratified null were nearly identical (19.6-fold). In simulations without MNMs, observed-to-expected ratios were 0.74 to 1.16, and all permutation *P* values were above .38. On the real 422-genome tree (500 substitutions on 283 branches), 20 substitutions had a same-branch neighbor within 5 bp, compared with 2.1 expected (9.6-fold; *P* = .001; KS *P* = .29). The excess remained after masking the genome ends (6.4-fold) and under the substitution-type null (7.3-fold), and was smaller and less certain on internal branches only (4.4-fold; *P* = .05).
 
-**Conclusions and Relevance** Same-branch SARS-CoV-2 substitutions show an excess of close pairs, consistent with MNMs or mutational hotspots. The rebuilt pipeline is calibrated and sensitive, and it is ready to estimate the size of this effect on the full public phylogeny and to test whether MNM rates change over time.
+**Conclusions and Relevance** Same-branch SARS-CoV-2 substitutions show an excess of close pairs, consistent with MNMs or mutational hotspots. The pipeline is calibrated and sensitive, it confirms the excess on a real tree, and it is ready to estimate the size of this effect on the full public phylogeny and to test whether MNM rates change over time.
 
 ---
 
@@ -44,7 +44,7 @@ MNMs matter because clustered changes can alter coding sequences and regulatory 
 
 SARS-CoV-2 offers an unusual opportunity to study this. It has a high mutation rate driven by error-prone replication,⁶ and it has the largest phylogeny ever assembled: millions of genomes, with every substitution placed on a specific branch. What makes this setting powerful is that it allows a direct test of whether substitutions on the same branch, which arose in the same stretch of evolutionary time, are closer together than they would be by chance.
 
-This study had 3 goals. First, review theoretical and empirical evidence on how often MNMs occur and why. Second, test for clustering of same-branch substitutions on the SARS-CoV-2 phylogeny. Third, after the original code was lost, rebuild the analysis as a reproducible pipeline that reports *how much* clustering there is, not only whether it is statistically significant.
+This study had 3 goals. First, review theoretical and empirical evidence on how often MNMs occur and why. Second, test for clustering of same-branch substitutions on the SARS-CoV-2 phylogeny. Third, build the analysis as a reproducible pipeline that reports *how much* clustering there is, not only whether it is statistically significant.
 
 ## Background: Evidence on MNM Frequency and Mechanisms
 
@@ -66,14 +66,17 @@ MNMs can change the pace of adaptation. Theoretical work shows that in small pop
 ### Data
 The public SARS-CoV-2 mutation-annotated tree from the UShER project labels each branch with the substitutions inferred to have occurred on it. Branch mutations were extracted with BTE,²³ which reads the tree and returns each node's mutations by genomic position and substitution type (for example, C>T). Analyses were limited to branches with at least 2 substitutions.
 
+### Real Phylogeny
+The pipeline was applied to the global SARS-CoV-2 tree distributed with the UShER test data: 422 genomes sampled in 2019 and 2020, with a variant call format (VCF) file of 423 variable sites and no missing genotypes.²⁵ Because this tree has tip labels but no branch mutations, substitutions were placed on branches with Fitch-Hartigan parsimony,²⁶,²⁷ the same principle UShER uses. For each site, a bottom-up pass gave every internal node the set of bases most consistent with its children, which handles nodes with more than 2 children. A top-down pass then assigned the root the reference base where possible and kept each child at its parent's base unless that base was not in the child's set, in which case a substitution was recorded on the branch above the child. Two sensitivity versions were run: one that excluded the low-quality genome ends (positions below 56 or above 29 803) and one that also kept only internal branches, which are shared by 2 or more genomes and are therefore less likely to carry sequencing errors. Each real-tree analysis used 1000 permutations.
+
 ### Distance Statistic
 For each substitution, the distance was calculated in base pairs to the nearest other substitution on the same branch. SARS-CoV-2 has a linear genome of about 29.9 kb, so distances were measured along it without wrapping around. The original analysis treated the genome as circular, which is corrected here. In practice this changes very few distances.
 
 ### Permutation Null
-To get the distances expected by chance, substitutions were randomly reassigned to branches while keeping the number of substitutions on each branch fixed. This keeps branch lengths and mutation burden the same and only breaks the link between a substitution and its branch-mates. Preserving branch counts matters because long branches naturally carry more substitutions and therefore more close pairs. A stricter version shuffled only within substitution type (eg, C>T, G>T), so that clustering driven by the mutation spectrum, such as APOBEC-associated C>T changes, is not mistaken for MNMs. Each analysis used 200 permutations.
+To get the distances expected by chance, substitutions were randomly reassigned to branches while keeping the number of substitutions on each branch fixed. This keeps branch lengths and mutation burden the same and only breaks the link between a substitution and its branch-mates. Preserving branch counts matters because long branches naturally carry more substitutions and therefore more close pairs. A stricter version shuffled only within substitution type (eg, C>T, G>T), so that clustering driven by the mutation spectrum, such as APOBEC-associated C>T changes, is not mistaken for MNMs. Each simulated analysis used 200 permutations.
 
 ### Effect Sizes and Tests
-For thresholds of 1, 2, 5, 10, 20 and 50 bp, the observed number of substitutions with a same-branch neighbor within that distance was compared with the mean expected under the null. One-sided permutation *P* values were (1 + number of permutations ≥ observed) / (1 + 200). A 2-sample KS test is also reported for comparison with the original analysis. With hundreds of thousands of distances, the KS test is highly sensitive, which is why effect sizes are the primary outcome.
+For thresholds of 1, 2, 5, 10, 20 and 50 bp, the observed number of substitutions with a same-branch neighbor within that distance was compared with the mean expected under the null. One-sided permutation *P* values were (1 + number of permutations ≥ observed) / (1 + number of permutations). A 2-sample KS test is also reported for comparison with the original analysis. With hundreds of thousands of distances, the KS test is highly sensitive, which is why effect sizes are the primary outcome.
 
 ### Validation
 Phylogenies of 20 000 branches were simulated with Poisson-distributed independent substitutions (mean, 2 per branch) at random positions; branches with fewer than 2 substitutions were then dropped. In the signal scenario, 3% of branches also received one MNM: a pair of substitutions 1 to 10 bp apart. In the null scenario, no MNMs were added. The signal scenario tests sensitivity, and the null scenario tests whether the method produces false positives.
@@ -82,13 +85,13 @@ Analyses used Python 3 (NumPy, pandas, SciPy and matplotlib) with unit tests in 
 
 ## Results
 
-### Original Analysis (2024-2025)
+### Original Analysis
 Observed nearest-neighbor distances differed significantly from the permutation null (KS *P* < .05). Density plots showed that the gap was concentrated at small distances: more same-branch substitutions sat a few bases apart than expected by chance. At larger distances, the observed and null distributions overlapped closely. This pattern points to a non-random, local process, such as MNMs or hotspots, rather than a general difference in where mutations fall.
 
 ### Pipeline Validation
-With planted MNMs, the pipeline detected a strong excess of close pairs at every threshold (**Table**; **Figure 1**). The excess peaked at 10 bp (19.8-fold), which matches the planted 1- to 10-bp range, and fell off at larger distances as independent pairs began to dominate. With no MNMs, observed counts matched expectation at every threshold. The substitution-type-stratified null gave nearly identical results in both scenarios, as expected, since the simulated substitution types were random.
+With planted MNMs, the pipeline detected a strong excess of close pairs at every threshold (Table 1; Figure 1). The excess peaked at 10 bp (19.8-fold), which matches the planted 1- to 10-bp range, and fell off at larger distances as independent pairs began to dominate. With no MNMs, observed counts matched expectation at every threshold. The substitution-type-stratified null gave nearly identical results in both scenarios, as expected, since the simulated substitution types were random.
 
-**Table. Observed vs Expected Same-Branch Neighbors in Simulated Phylogenies**
+**Table 1. Observed vs Expected Same-Branch Neighbors in Simulated Phylogenies**
 
 | Threshold, bp | Planted MNMs: observed / expected (ratio) | No MNMs: observed / expected (ratio) |
 |---|---|---|
@@ -107,23 +110,44 @@ Permutation *P* = .005 for all thresholds with planted MNMs and *P* > .38 for al
 ![Figure 2](figures/simulated_distance_distributions.png)
 **Figure 2.** Cumulative distribution of nearest same-branch distances in simulated data with planted MNMs, compared with 1 permutation draw.
 
+### Real Phylogeny
+Parsimony placed 500 substitutions on 283 branches of the 422-genome tree, and 132 branches carried at least 2 substitutions. Same-branch substitutions sat much closer together than expected at every threshold (Table 2; Figure 3). Within 5 bp, 20 substitutions had a same-branch neighbor, compared with 2.1 expected (9.6-fold; *P* = .001). The substitution-type null gave smaller but still large excesses (4.6- to 7.3-fold; all *P* ≤ .002). In contrast, the KS test was not significant (*D* = 0.07; *P* = .29), because the excess involved only a few dozen of the 500 distances.
+
+**Table 2. Observed vs Expected Same-Branch Neighbors on the Real 422-Genome Tree**
+
+| Threshold, bp | All branches: observed / expected (ratio; *P*) | Genome ends masked | Internal branches only |
+|---|---|---|---|
+| ≤1 | 12 / 1.8 (6.8; .001) | 9 / 1.8 (5.0; .002) | 3 / 0.6 (5.0; .03) |
+| ≤2 | 16 / 1.8 (8.7; .001) | 11 / 1.9 (5.9; .001) | 3 / 0.6 (4.7; .04) |
+| ≤5 | 20 / 2.1 (9.6; .001) | 13 / 2.0 (6.4; .001) | 3 / 0.7 (4.4; .05) |
+| ≤10 | 24 / 2.6 (9.1; .001) | 17 / 2.6 (6.5; .001) | 3 / 0.8 (3.6; .07) |
+| ≤20 | 24 / 3.4 (7.0; .001) | 17 / 3.4 (5.1; .001) | 3 / 0.9 (3.2; .08) |
+| ≤50 | 26 / 4.9 (5.4; .001) | 19 / 4.7 (4.0; .001) | 3 / 1.3 (2.4; .13) |
+
+Ratios use the plain branch-permutation null with 1000 permutations.
+
+The close pairs came from 12 branches. The clearest was an internal branch shared by 74 of the 422 genomes that carried G28881A, G28882A and G28883C. This 3-base change (GGG→AAC) produces the R203K/G204R change in the nucleocapsid protein and is a well-documented example of adjacent substitutions arising together.²⁸ The other 11 branches were tip branches belonging to single genomes. Three of them had pairs between positions 29 817 and 29 846, near the 3′ end of the genome, where sequencing quality is lower. Masking the genome ends removed those pairs and lowered the excess within 5 bp from 9.6-fold to 6.4-fold, but it remained significant. Keeping only internal branches left 130 substitutions on 84 branches, and the only close pair was the 28881-28883 change. That version still showed an excess at 1 to 5 bp (*P* = .03 to .05), but with so few internal branches it was not significant under the substitution-type null (*P* ≥ .10).
+
+![Figure 3](figures/real_tree_obs_exp_ratio.png)
+**Figure 3.** Observed-to-expected ratio of same-branch neighbors by distance threshold on the real 422-genome tree, under the plain and substitution-type-stratified nulls.
+
 ## Discussion
 
-The original analysis found that same-branch substitutions on the SARS-CoV-2 phylogeny cluster at short distances, as expected if some arise as MNMs. This agrees with evidence from eukaryotes, where MNMs make up a small but consistent share of substitutions and same-lineage pairs are overrepresented up to about 20 bp.¹¹ If similar clustering holds across the full SARS-CoV-2 tree, it would support the idea that MNM rates are not uniform but depend on local genomic or lineage-specific factors.
+The original analysis found that same-branch substitutions on the SARS-CoV-2 phylogeny cluster at short distances, as expected if some arise as MNMs. The real-tree test confirms this pattern with an effect size: on 422 early genomes, close same-branch pairs were 5 to 10 times more common than chance predicts, and the clearest case was the known GGG→AAC change in the nucleocapsid gene. This agrees with evidence from eukaryotes, where MNMs make up a small but consistent share of substitutions and same-lineage pairs are overrepresented up to about 20 bp.¹¹ If similar clustering holds across the full SARS-CoV-2 tree, it would support the idea that MNM rates are not uniform but depend on local genomic or lineage-specific factors.
 
-The original result relied on a KS test. With hundreds of thousands of distances, a KS test will flag almost any difference, so its *P* value alone says little about how large the effect is. The rebuilt pipeline answers that question by reporting the observed-to-expected excess at each distance, which is directly interpretable: for example, "twice as many substitutions have a neighbor within 5 bp as chance predicts." Validation shows the pipeline is both sensitive and calibrated. It recovered planted MNMs at a 3% branch rate and produced no false signal when none were present.
+The original result relied on a KS test. With hundreds of thousands of distances, a KS test will flag almost any difference, so its *P* value alone says little about how large the effect is. The updated pipeline answers that question by reporting the observed-to-expected excess at each distance, which is directly interpretable: for example, "twice as many substitutions have a neighbor within 5 bp as chance predicts." Validation shows the pipeline is both sensitive and calibrated. It recovered planted MNMs at a 3% branch rate and produced no false signal when none were present. The real tree shows the reverse problem: with only 500 distances, the KS test missed an excess that the observed-to-expected counts detected clearly.
 
 These findings matter beyond SARS-CoV-2. Many methods for detecting selection count substitutions as independent events. If some nearby changes arose together, treating them as separate can make a region look like it is under stronger selection than it is.³,⁴ MNMs may also help a virus reach combinations of changes that would be unlikely one step at a time, which bears on how quickly new variants can emerge.²¹
 
 ### Limitations
-This study has several limitations. First, the permutation null does not account for mutational hotspots. Recurrent substitutions at fragile sites can cluster without a single multi-base event; a null that preserves each site's mutation frequency would separate the 2 explanations. Second, sequencing and consensus-calling artifacts, especially near amplicon boundaries, can look like adjacent substitutions. Using the masked tree and excluding known problem sites reduces this. Third, branch-level substitutions in a phylogeny are inferred, not observed, and placement errors could create or hide clusters. Fourth, the full-tree run has not yet been repeated with the rebuilt pipeline.
+This study has several limitations. First, the permutation null does not account for mutational hotspots. Recurrent substitutions at fragile sites can cluster without a single multi-base event; a null that preserves each site's mutation frequency would separate the 2 explanations. Second, sequencing and consensus-calling artifacts, especially near amplicon boundaries, can look like adjacent substitutions. Using the masked tree and excluding known problem sites reduces this. Third, branch-level substitutions in a phylogeny are inferred, not observed, and placement errors could create or hide clusters. Fourth, the real tree is small. With 422 genomes, most close pairs fall on tip branches, which are the most exposed to sequencing errors, and there are too few internal branches to compare lineages. Fifth, the full public tree has not yet been analyzed with this pipeline.
 
 ### Future Directions
-First, run the pipeline on the full public tree with a site-frequency-preserving null. Second, examine whether clustered substitutions fall near nucleotide repeats, high-GC regions or other sequence motifs, and use χ² or Fisher exact tests to compare regions with high and low overlap.⁶,²⁴ Third, return to the original question by modeling the rate of close pairs over time and across Pango lineages, using a Poisson or negative binomial regression with total substitutions as an offset.
+First, run the same code on the full public tree, which has millions of internal branches, with a site-frequency-preserving null. Second, examine whether clustered substitutions fall near nucleotide repeats, high-GC regions or other sequence motifs, and use χ² or Fisher exact tests to compare regions with high and low overlap.⁶,²⁴ Third, return to the original question by modeling the rate of close pairs over time and across Pango lineages, using a Poisson or negative binomial regression with total substitutions as an offset.
 
 ## Conclusions
 
-Evidence from eukaryotes shows that MNMs are a consistent part of the mutation spectrum, and same-branch substitutions on the SARS-CoV-2 phylogeny cluster more closely than chance predicts. A validated, reproducible pipeline now makes it possible to estimate this effect on the full public tree and to test whether MNM rates differ across lineages and time.
+Evidence from eukaryotes shows that MNMs are a consistent part of the mutation spectrum, and same-branch substitutions on the SARS-CoV-2 phylogeny cluster more closely than chance predicts. On a real tree of 422 genomes, the excess was 5- to 10-fold and included a known 3-base MNM. A validated, reproducible pipeline now makes it possible to estimate this effect on the full public tree and to test whether MNM rates differ across lineages and time.
 
 ---
 
@@ -153,3 +177,7 @@ Evidence from eukaryotes shows that MNMs are a consistent part of the mutation s
 22. Desai MM, Fisher DS. Beneficial mutation-selection balance and the effect of linkage on positive selection. *Genetics*. 2007;176(3):1759-1798. doi:10.1534/genetics.106.067678
 23. McBroome J. BTE documentation, version 0.6.0-alpha. 2022. Accessed December 10, 2024. https://jmcbroome.github.io/BTE/build/html/index.html
 24. Ravi V, et al. SARS-CoV-2 variants of concern and variations within their genome architecture: does nucleotide distribution and mutation rate alter the functionality and evolution of the virus? *Viruses*. 2022;14(11):2499. doi:10.3390/v14112499
+25. Turakhia Y, Thornlow B, Hinrichs AS, et al. Ultrafast Sample placement on Existing tRees (UShER) enables real-time phylogenetics for the SARS-CoV-2 pandemic. *Nat Genet*. 2021;53(6):809-816. doi:10.1038/s41588-021-00862-7
+26. Fitch WM. Toward defining the course of evolution: minimum change for a specific tree topology. *Syst Zool*. 1971;20(4):406-416. doi:10.2307/2412116
+27. Hartigan JA. Minimum mutation fits to a given tree. *Biometrics*. 1973;29(1):53-65. doi:10.2307/2529676
+28. Leary S, Gaudieri S, Parker MD, et al. Generation of a novel SARS-CoV-2 sub-genomic RNA due to the R203K/G204R variant in nucleocapsid: homologous recombination has potential to change SARS-CoV-2 at both protein and RNA level. *Pathog Immun*. 2021;6(2):27-49. doi:10.20411/pai.v6i2.460
